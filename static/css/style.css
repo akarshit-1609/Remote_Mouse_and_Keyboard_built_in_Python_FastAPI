@@ -1,0 +1,119 @@
+html {
+  overflow: hidden;
+  overscroll-behavior: none;
+  margin: 0px;
+  padding: 0px;
+  width: 100wh;
+  height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+#options {
+  display: flex;
+  gap: 10px;
+}
+
+#options .select {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-origin: content-box;
+  border-radius: 15px;
+  cursor: pointer;
+}
+#options #mouse_select{
+  background-image: url("/image/mouse.png");
+}
+#options #keyboard_select{
+  background-image: url("/image/keyboard.png");
+}
+#options .select.active {
+  background-color: greenyellow;
+}
+
+#mouse_control, #keyboard_control {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 95vw;
+  margin-top: 1vh;
+}
+
+#touchpad {
+  background-color: #f5f5f5;
+  width: 100%;
+  height: 70vh;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+}
+
+#touchpad.click {
+  background-color: #c8ffc8;
+}
+#touchpad.move {
+  background-color: #bce3fc;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 40% 20% 40%;
+  position: absolute;
+  bottom: 5vh;
+  width: 90%;
+  height: 60px;
+  justify-content: center;
+  gap: 0px;
+}
+
+.button {
+  display: block;
+  background-color: #f5f5f5;
+  width: 100%;
+  height: 60px;
+  border: 1px solid #ccc;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.button:active {
+  background-color: #c8ffc8;
+}
+
+#left {
+  border-radius: 13px 0px 0px 13px;
+}
+
+#right {
+  border-radius: 0px 13px 13px 0px;
+}
+
+#keyboard_control {
+  display: none;
+  position: relative;
+}
+#keyboard_control h3 {
+  margin: 0px;
+}
+
+#keyboard_control #input {
+  position: absolute;
+  top: 24px;
+  width: 100%;
+  height: 80vh;
+  caret-color: transparent;
+  border: none;
+  outline: none;
+  user-select: none;
+  pointer-events: none;
+  cursor: default;
+}
