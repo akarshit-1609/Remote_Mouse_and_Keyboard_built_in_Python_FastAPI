@@ -112,3 +112,9 @@ Do not try to access this via localhost on your host device.
 If the site does not load on the other device:
  - Firewall: Check if your Windows Firewall or Antivirus is blocking the connection. You may need to allow the Python executable through the firewall.
  - Network: Confirm both devices are definitely on the same network (e.g., ensure one isn't on Guest WiFi or Mobile Data).
+
+
+
+## License
+
+This project is licensed under the Apache License 2.0. See the `LICENSE` file for details.
