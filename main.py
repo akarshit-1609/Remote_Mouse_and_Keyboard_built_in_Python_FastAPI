@@ -49,12 +49,12 @@ templates = Jinja2Templates(directory=(Path.joinpath(main_folder, "templates")))
 @app.exception_handler(HTTPException)
 async def http_exception_handler(request: Request, exc: HTTPException):
     if exc.status_code == 404:
-        return templates.TemplateResponse("404.html", {"request": request})
+        return templates.TemplateResponse(request=request, name="404.html", context={})
     return PlainTextResponse(f"{exc.status_code} {exc.detail}", exc.status_code, exc.headers)
 
 @app.get("/", response_class=HTMLResponse)
 async def homepage(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="index.html", context={})
 
 @app.get("/favicon.ico", include_in_schema=False)
 async def favicon():
